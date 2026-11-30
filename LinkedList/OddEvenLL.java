@@ -21,46 +21,21 @@ public class OddEvenLL {
     public static ListNode oddEvenList(ListNode head) {
         if (head == null || head.next == null)
             return head;
-        ListNode odd = head, o = odd.next.next, even = head.next, e = o != null ? o.next : null; // o: pointer for odd
-                                                                                                 // nodes, odd: head of
-                                                                                                 // odd nodes, e :
-                                                                                                 // pointer for even
-                                                                                                 // nodes, even: head
-                                                                                                 // for even LL
-        odd.next = o;
-        while (o != null || e != null) {
-            if (o != null) {
-                if (o.next != null) {
-                    o.next = o.next.next;
-                    o = o.next;
-                } else {
-                    o.next = even;
-                }
-            }
-            if (e != null) {
-                if (e.next != null) {
-                    e.next = e.next.next;
-                    e = e.next;
-                }else{
-                    e = null;
-                }
-            }
+        ListNode odd = head;
+        ListNode even = head.next;
+        ListNode evenHead = even;
+
+        while (odd != null && even != null && odd.next != null) {
+
+            odd.next = even.next;
+            even.next = odd.next == null ? null : odd.next.next;
+            even = even.next;
+            if (odd.next == null)
+                break;
+            odd = odd.next;
         }
-        return odd;
+        odd.next = evenHead;
+        return head;
     }
 
-    public static void main(String[] args) {
-        ListNode head = new ListNode(1);
-        head.next = new ListNode(2);
-        head.next.next = new ListNode(3);
-        head.next.next.next = new ListNode(4);
-        head.next.next.next.next = new ListNode(5);
-        head.next.next.next.next.next = new ListNode(6);
-        ListNode res = oddEvenList(head);
-        while (res != null) {
-            System.err.print(res.val + " -> ");
-            res = res.next;
-        }
-
-    }
 }
