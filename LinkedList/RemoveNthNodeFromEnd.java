@@ -19,23 +19,18 @@ public class RemoveNthNodeFromEnd {
     }
 
       public ListNode removeNthFromEnd(ListNode head, int n) {
-        if(n==1) return head.next; 
-        int len = 1; 
-        ListNode curr =head;
-        while (curr!=null) {
-            len++ ;
-            curr = curr.next; 
+        ListNode fast = head;
+        for (int i = 0; i < n; i++) {
+            fast = fast.next;
         }
-        int k = len-n+1; 
-        curr = head;
-        int i=1; 
-        while (curr!=null) {
-            if(i==k-1){
-                curr.next = curr.next.next;
-                break;
-            }
-            i++;
+        if(fast==null) return head.next; // case where n = length of LL
+        ListNode slow = head;
+        while (fast.next!=null) {
+            fast = fast.next;
+            slow = slow.next;
         }
-        // return head;
+        
+        slow.next = slow.next.next;
+        return head;
     }
 }
