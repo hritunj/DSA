@@ -30,7 +30,7 @@ public class SumOfSubarrayRange {
                 s.pop();
             }
             if(s.isEmpty()){
-                nsr[i] = -1; 
+                nsr[i] = n; 
             } else{
                 nsr[i] = s.peek();
             }
@@ -47,7 +47,7 @@ public class SumOfSubarrayRange {
                 s.pop();
             }
             if(s.isEmpty()){
-                ngr[i] = -1; 
+                ngr[i] = n; 
             } else{
                 ngr[i] = s.peek();
             }
@@ -78,12 +78,23 @@ public class SumOfSubarrayRange {
         Stack<Integer> s = new Stack<>();
         int[] ngl = ngl(nums, s); 
         s.clear();
-        int[] ngr = ngr(ngl, s);
+        int[] ngr = ngr(nums, s);
         s.clear();
-        int[] nsl = nsl(ngr, s); s.clear();
-        int[] nsr = nsr(nsl, s); s.clear();
+        int[] nsl = nsl(nums, s); s.clear();
+        int[] nsr = nsr(nums, s); s.clear();
+        long min_sum = 0;
         for(int i=0; i<n;i++){
-            
+             long left = i - nsl[i];
+            long right = nsr[i] -i;
+            min_sum += (left*right)*nums[i];
         }
+        long max_sum = 0;
+        for(int i=0; i<n;i++){
+             long left = i - ngl[i];
+            long right = ngr[i] -i;
+            max_sum += (left*right)*nums[i];
+        }
+        res = max_sum - min_sum;
+        return res;
     }
 }
