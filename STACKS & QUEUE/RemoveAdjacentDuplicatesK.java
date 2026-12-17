@@ -10,11 +10,7 @@ public class RemoveAdjacentDuplicatesK {
         Stack<Pair<Character,Integer>> st = new Stack<>();
         for(int i = 0 ;i<n ; i++){
             char c = s.charAt(i);
-            if(st.isEmpty()){
-                st.push(new Pair<Character,Integer>(c, 1));
-                continue;
-            }
-            if(st.peek().key!=c){
+            if(st.isEmpty()|| st.peek().key!=c){
                 st.push(new Pair<Character,Integer>(c, 1));
                 continue;
             } 

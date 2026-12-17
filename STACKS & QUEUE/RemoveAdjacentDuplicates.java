@@ -3,24 +3,18 @@
 import java.util.*;
 public class RemoveAdjacentDuplicates {
     public String removeDuplicates(String s) {
+       Stack<Character> st = new Stack<>();
         int n = s.length();
-        StringBuilder res = new StringBuilder();
-        Stack<Character> st = new Stack<>();
-        for(int i = 0 ;i<n; i++){
-            if(st.empty()){
-                st.push(s.charAt(i));
-                continue;
-            }
-            if(s.charAt(i)==st.peek()){
+        for(int i=n-1; i>=0;i--){
+            char c = s.charAt(i);
+            if(!st.isEmpty() && st.peek()==c){
                 st.pop();
-                continue;
+            } else{
+                st.push(c);
             }
-            st.push(s.charAt(i));
         }
-        while(!st.empty()){
-            res.append(st.pop());
-        }
-        res.reverse();
+        StringBuilder res = new StringBuilder();
+        while(!st.isEmpty()) res.append(st.pop());
         return res.toString();
     }
 }
